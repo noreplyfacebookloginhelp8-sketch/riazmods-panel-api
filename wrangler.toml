@@ -6,7 +6,3 @@ compatibility_date = "2025-01-01"
 NFPAY_BASE = "https://nfpay.mdazizul22580.workers.dev"
 NF_API_BASE = "https://tcbrootreseller.shop/v1.php"
 SITE_ORIGIN = "https://riazmods.site.je"
-
-# Secrets (Cloudflare Dashboard → Worker → Settings → Variables → Secrets):
-# FIREBASE_SA_JSON, NFPAY_CLIENT_ID, NFPAY_SECRET_KEY, NFPAY_BRAND_KEY
-# NF_API_KEY, HIDDENMODS_API_KEY
