@@ -31,7 +31,7 @@
 const FIREBASE_DB_URL = 'https://riazmods-panel-shop-default-rtdb.asia-southeast1.firebasedatabase.app';
 const FIREBASE_API_KEY = 'AIzaSyA7McRjVb_ncYZu4MoQghHp3NnCqGCJuv8'; // public web key (firebaseConfig)
 const ADMIN_EMAIL = 'mdriyaz12490@gmail.com';
-const DEFAULT_SITE = ''; // SITE_ORIGIN must be set to the actual website origin in Worker variables
+const DEFAULT_SITE = 'https://riazmods.site.je'; // SITE_ORIGIN must be set to the actual website origin in Worker variables
 const DEFAULT_NFPAY = 'https://nfpay.mdazizul22580.workers.dev';
 const LEVELS = [
   { min: 0, off: 0 }, { min: 200, off: 3 }, { min: 500, off: 5 },
@@ -490,7 +490,7 @@ export default {
     const origin = allowedOrigin(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(origin) });
     try {
-      if (url.pathname === '/api/health') return jres({ ok: true, suppliers: ['NF RESELLER','HIDDENMODS'] }, 200, origin);
+      if (url.pathname === '/api/health') return jres({ ok: true, suppliers: ['NF RESELLER','HIDDENMODS'], site_origin: env.SITE_ORIGIN || DEFAULT_SITE, set: { FIREBASE_SA_JSON: !!env.FIREBASE_SA_JSON, NFPAY_CLIENT_ID: !!env.NFPAY_CLIENT_ID, NFPAY_SECRET_KEY: !!env.NFPAY_SECRET_KEY, NFPAY_BRAND_KEY: !!env.NFPAY_BRAND_KEY, NF_API_KEY: !!env.NF_API_KEY, HIDDENMODS_API_KEY: !!env.HIDDENMODS_API_KEY } }, 200, origin);
       if (req.method !== 'POST') throw new HttpError(404, 'Not found');
       if (url.pathname === '/api/nfpay/webhook') {
         const w = await webhook(req, env);
